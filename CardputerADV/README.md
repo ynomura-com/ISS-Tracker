@@ -15,7 +15,7 @@ M5Stack Cardputer ADV と外付けLCD (GMT024-08-SPI8P, ST7789 240x320) にISS�
 |CS|13|G5||
 |BL|3|G4||
 
-(EXTには3.3Vがないため、5VOUT(6) から3.3Vレギュレータを通すか、拡張アダプタの3.3V出力を使います)
+(EXTには3.3Vがないため、3.3v対応のディスプレイの場合は 5VOUT(6) から3.3Vレギュレータを通すか、拡張アダプタの3.3V出力を使います)
 
 ## 使い方
 `include/secrets.h.example` を `include/secrets.h` にコピーして編集し、PlatformIOで書き込みます。
