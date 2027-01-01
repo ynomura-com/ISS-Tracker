@@ -1,13 +1,18 @@
-# CYD ISS Map
+# ISS Tracker
 
-ISSの位置と軌道を CYD (ESP32-2432S028R) に表示します。
+ISSの位置と軌道を表示します。
+
+![サンプル画像](./ISS_Tracker.png)
+
+## 対応するコントローラ
+* CYD (Cheep Yellow Display)
+* CardPuter ADV ＋ 外部ディスプレイ
 
 - 現在位置、過去45分の軌跡、これから93分の予測軌道、可視範囲
 - 緯度・経度・高度・速度、方位・仰角・距離、次回パス(仰角10°以上、日照条件は未考慮)
 
 ## 使い方
 `include/secrets.h.example` を `include/secrets.h` にコピーして編集し、PlatformIOで書き込みます。
-環境は `cyd2usb`(初期値) / `cyd` / `cyd_st7789` から選びます。
 
 ## データとライブラリ
 - 軌道データ: [CelesTrak](https://celestrak.org/) (APIキー不要)
