@@ -2,6 +2,8 @@
 
 M5Stack Cardputer ADV と外付けLCD (GMT024-08-SPI8P, ST7789 240x320) にISSの位置と軌道を表示します。本体ディスプレイには方位・仰角と可視パスを表示します。
 
+![画像](./images/CardputerISS_S.jpeg]
+
 ## 配線 (EXT 14P)：外部ディスプレイ（SPI接続）
 
 |LCD|EXTピン番号|表記|注意|
