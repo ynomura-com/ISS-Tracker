@@ -33,6 +33,21 @@ void calcPasses(time_t now) {
   passCalcAt = now;
 }
 
+// バッテリー残量(電圧からの推定値)。10秒ごとに読み直す
+void drawBattery(M5Canvas& g, int y) {
+  static int level = -1;
+  static uint32_t readAt = 0;
+  if (readAt == 0 || millis() - readAt > 10000) {
+    level = M5Cardputer.Power.getBatteryLevel();
+    readAt = millis();
+  }
+  if (level < 0) return;
+  char s[8];
+  snprintf(s, sizeof(s), "%d%%", level);
+  g.setTextColor(level > 50 ? TFT_GREEN : level > 20 ? TFT_YELLOW : TFT_RED);
+  g.drawString(s, g.width() - g.textWidth(s), y);
+}
+
 void drawPassScreen() {
   time_t now = time(nullptr);
   bool old = passCount ? jdToUnix(passes[0].jdstop) < now : now - passCalcAt > 3600;
@@ -68,6 +83,7 @@ void drawPassScreen() {
       g.printf("%s  El %2.0f\n", a, passes[i].maxelevation);
     }
   }
+  drawBattery(g, g.fontHeight());  // 2行目の右端
   g.pushSprite(0, 0);
 }
 
