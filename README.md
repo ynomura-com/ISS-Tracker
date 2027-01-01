@@ -1,11 +1,14 @@
-# ISS Tracker
+# Cardputer ADV ISS Tracker
 
-ISSの位置と軌道を表示します。本体ディスプレイには方位・仰角と可視パスを表示します。
+M5Stack Cardputer ADV と外付けLCD (GMT024-08-SPI8P, ST7789 240x320) にISSの位置と軌道を表示します。本体ディスプレイには方位・仰角と可視パスを表示します。
 
-<img width="960" height="720" alt="ISS_Tracker" src="https://github.com/user-attachments/assets/d3719ea6-e565-494e-8057-03dc220fe396" />
+## 配線 (EXT 14P)
+GND=GND, VCC=3.3V, SCL=G40, SDA=G14, RST=G3, DC=G6, CS=G5, BL=G4
+(EXTには3.3Vがないため、5VOUTから3.3Vレギュレータを通すか、拡張アダプタの3.3V出力を使います)
 
-
-Cardputer ADV 版と CYD（Cheep Yellow Display）版の２つがあります。
+## 使い方
+`include/secrets.h.example` を `include/secrets.h` にコピーして編集し、PlatformIOで書き込みます。
+キー: `t` 軌道データ更新 / `i` 外部LCDの色反転
 
 ## データとライブラリ
 - [CelesTrak](https://celestrak.org/) / [Natural Earth](https://www.naturalearthdata.com/)
