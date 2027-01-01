@@ -1,4 +1,4 @@
-# CYD ISS Map
+# CYD ISS Tracker
 
 ISSの位置と軌道を CYD (ESP32-2432S028R) に表示します。
 
