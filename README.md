@@ -2,7 +2,7 @@
 
 ISSの位置と軌道を表示します。
 
-![サンプル画像](./ISS_Tracker.png)
+![サンプル画像](./images/ISS_Tracker.png)
 
 ## 対応するコントローラ
 * CYD (Cheep Yellow Display)
